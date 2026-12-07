@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&amp;family=ZCOOL+XiaoWei&amp;family=Ma+Shan+Zheng&amp;family=ZCOOL+QingKe+HuangYou&amp;display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23A9D8F2'/%3E%3Cpath d='M16 25.4C8.4 20 6 15.9 6 12.9 6 9.6 8.6 7.2 11.7 7.2c2.2 0 3.6 1 4.3 2.2.7-1.2 2.1-2.2 4.3-2.2C23.4 7.2 26 9.6 26 12.9c0 3-2.4 7.1-10 12.5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="icon" id="ficon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23A9D8F2'/%3E%3Cpath d='M16 25.4C8.4 20 6 15.9 6 12.9 6 9.6 8.6 7.2 11.7 7.2c2.2 0 3.6 1 4.3 2.2.7-1.2 2.1-2.2 4.3-2.2C23.4 7.2 26 9.6 26 12.9c0 3-2.4 7.1-10 12.5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
 /* ═══════════ 主题：海盐芝士 ═══════════ */
 :root{
@@ -65,6 +65,7 @@ html[data-theme="dark"]{
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;color:var(--text);background-color:var(--bg);
+  transition:background-color .3s ease,color .3s ease;
   background-image:radial-gradient(rgba(44,125,168,.06) 1px,transparent 1px);
   background-size:22px 22px;
   font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
@@ -84,6 +85,9 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;cursor:po
 .brand-ic{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:7px;
   vertical-align:-7px;flex:0 0 auto}
 .brand-ic svg{width:24px;height:24px;display:block}
+.brand-ic .bh{fill:var(--candy);stroke:var(--accent);stroke-width:7;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+html[data-theme="dark"] .brand-ic .bh{fill:var(--accent);stroke:var(--accent-ink)}
+.brand-ic .bg{fill:#FFFFFF;opacity:.82}
 .brand small{display:block;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
   color:var(--muted);font-weight:400;line-height:1.6;margin-top:2px;letter-spacing:0}
 .actions{margin-left:auto;display:flex;gap:8px}
@@ -304,7 +308,7 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <div class="brand"><span class="brand-ic" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 86C20 66 8 47 8 33 8 18 19 8 33 8c9 0 14 4 17 9 3-5 8-9 17-9 14 0 25 10 25 25 0 14-12 33-42 53z" fill="#FCE49B" stroke="#2C7DA8" stroke-width="7" stroke-linejoin="round"/><ellipse cx="34" cy="34" rx="9" ry="5.5" transform="rotate(-28 34 34)" fill="#FFFDF2" opacity="0.85"/></svg></span>法硕背诵 · 完善版<small id="sub">1326 张卡片 · 1500 题</small></div>
+  <div class="brand"><span class="brand-ic" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="bh" d="M50 86C20 66 8 47 8 33 8 18 19 8 33 8c9 0 14 4 17 9 3-5 8-9 17-9 14 0 25 10 25 25 0 14-12 33-42 53z"/><ellipse class="bg" cx="34" cy="34" rx="9" ry="5.5" transform="rotate(-28 34 34)"/></svg></span>法硕背诵 · 完善版<small id="sub">1326 张卡片 · 1500 题</small></div>
   <div class="actions">
     <button class="btn icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg></button>
     <button class="btn" id="prevBtn">前一天</button>
@@ -378,6 +382,7 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
   var PLAN = window.PLAN || { days: [], subTot: {}, polTotal: 213 };
   var DAYS = PLAN.days || [];
   var TOTAL = DAYS.length || 1;
+  try { window.__PLAN_N0 = TOTAL; } catch (e0) {}
   var SUBTOT = PLAN.subTot || {};
   var __pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var __iso = function (d) { return d.getFullYear() + "-" + __pad(d.getMonth() + 1) + "-" + __pad(d.getDate()); };
@@ -418,7 +423,8 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
       if (k === 20270101) {
         d.t = "charge"; d.hours = 0;
         d.note = "元旦 · 全休一天（当天不排新卡，卡片已顺延到 1/2）";
-        var nxt = DAYS[i + 1];
+        var nxt = null;
+        for (var q1 = i + 1; q1 < DAYS.length; q1++) { if (DAYS[q1].t === "study") { nxt = DAYS[q1]; break; } }
         if (nxt && d.items && d.items.length) {
           nxt.items = d.items.concat(nxt.items || []);
           nxt.new = (nxt.new || 0) + d.new;
@@ -426,7 +432,19 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
         }
         continue;
       }
-      if (k >= 20270205 && k <= 20270207) { d.hours = 0; d.t = "charge"; d.note = "春节 · 全休"; continue; }
+      if (k >= 20270205 && k <= 20270207) {
+        if (d.items && d.items.length) {
+          for (var q2 = i + 1; q2 < DAYS.length; q2++) {
+            if (DAYS[q2].t === "study") {
+              DAYS[q2].items = d.items.concat(DAYS[q2].items || []);
+              DAYS[q2].new = (DAYS[q2].new || 0) + (d.new || 0);
+              break;
+            }
+          }
+          d.items = []; d.new = 0;
+        }
+        d.hours = 0; d.t = "charge"; d.note = "春节 · 全休"; continue;
+      }
       if (d.t !== "study") continue;
       if (k === 20270208) { d.hours = 2; d.note = (d.note ? d.note + " · " : "") + "春节后缓冲"; continue; }
       if (k >= 20261220 && k <= 20261231) continue;
@@ -490,7 +508,10 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
       if (subs.length) { d.sub = subs.join("、"); d.chap = chs.join(" / "); }
       d.new = (d.items || []).reduce(function (a, it) { return a + (it.b - it.a); }, 0);
     }
-    var SEGS = [[20270111, 20270314], [20270315, 20270630]];
+    var SEGS = [[20270111, 20271215]];
+    var CW = {};
+    CARDS.forEach(function (c) { CW[c.s + "|" + c.f + "|" + c.i] = Math.sqrt((String(c.t || "").length + String(c.h || "").length) || 1); });
+    function WT(x) { return CW[x.s + "|" + x.f + "|" + x.i] || 1; }
     SEGS.forEach(function (seg) {
       var idxs = [], toks = [];
       DAYS.forEach(function (d, i) {
@@ -505,13 +526,22 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
       var slots = idxs.filter(function (i) { return (DAYS[i].hours || 0) > 0 && DAYS[i].t === "study"; });
       if (!slots.length) return;
       var sumH = slots.reduce(function (a, i) { return a + DAYS[i].hours; }, 0);
-      var cursor = 0, acc = 0, N = toks.length;
+      var pre = [0];
+      toks.forEach(function (x) { pre.push(pre[pre.length - 1] + WT(x)); });
+      var cursor = 0, acc = 0;
       slots.forEach(function (i, si) {
         acc += DAYS[i].hours;
-        var upto = (si === slots.length - 1) ? N : Math.round(acc / sumH * N);
-        var cnt = Math.max(0, upto - cursor);
-        DAYS[i].items = toItems(toks.slice(cursor, cursor + cnt));
-        cursor += cnt;
+        var tgt = (si === slots.length - 1) ? pre[pre.length - 1] : acc / sumH * pre[pre.length - 1];
+        var dayT = Math.max(1, tgt - pre[cursor]);
+        var end = cursor, cw = 0, cn = 0;
+        while (end < toks.length) {
+          var w1 = pre[end + 1] - pre[end];
+          if (end > cursor && (cw + w1 > dayT || cn >= 32)) break;
+          cw += w1; cn++; end++;
+        }
+        if (end === cursor && end < toks.length) end = cursor + 1;
+        DAYS[i].items = toItems(toks.slice(cursor, end));
+        cursor = end;
         relabel(DAYS[i]);
       });
       idxs.forEach(function (i) {
@@ -519,6 +549,144 @@ td.d{font-family:var(--display);font-size:14px;color:var(--accent-ink);white-spa
       });
       REFLOW_LOG.push(seg.join("-") + ":" + toks.length + "卡/" + slots.length + "天");
     });
+  })();
+
+  /* ---- 决战期铺平：按 sqrt(字数) 分摊，张数与字量同时兼顾 ---- */
+  (function () {
+    var CW = {}, BY = {};
+    CARDS.forEach(function (c) {
+      CW[c.s + "|" + c.f + "|" + c.i] = Math.sqrt((String(c.t || "").length + String(c.h || "").length) || 1);
+      BY[c.s + "|" + c.f] = (BY[c.s + "|" + c.f] || 0) + 1;
+    });
+    function WT(x) { return CW[x.s + "|" + x.f + "|" + x.i] || 1; }
+    var win = DAYS.filter(function (d) { return d.d >= "2027-12-01" && d.t === "study" && (d.hours || 0) > 0; });
+    if (win.length < 4) return;
+    var toks = [];
+    win.forEach(function (d) {
+      (d.items || []).forEach(function (it) {
+        for (var q = it.a; q < it.b; q++) toks.push({ s: it.s, f: it.f, i: q });
+      });
+    });
+    if (!toks.length) return;
+    var pre = [0];
+    toks.forEach(function (x) { pre.push(pre[pre.length - 1] + WT(x)); });
+    var sumH = 0;
+    win.forEach(function (d) { sumH += Math.max(1, d.hours || 0); });
+    function mk(chunk) {
+      var out = [], cur = null;
+      chunk.forEach(function (x) {
+        if (cur && cur.s === x.s && cur.f === x.f && x.i === cur.b) { cur.b = x.i + 1; return; }
+        cur = { s: x.s, f: x.f, a: x.i, b: x.i + 1, t: BY[x.s + "|" + x.f] || 0, g: 0 };
+        out.push(cur);
+      });
+      return out;
+    }
+    function relabel(d) {
+      var subs = [], chs = [];
+      (d.items || []).forEach(function (it) {
+        if (subs.indexOf(it.s) < 0) subs.push(it.s);
+        var cs = chapShort(it.f);
+        if (chs.indexOf(cs) < 0) chs.push(cs);
+      });
+      if (subs.length) { d.sub = subs.join("、"); d.chap = chs.join(" / "); }
+      d.new = (d.items || []).reduce(function (a, it) { return a + (it.b - it.a); }, 0);
+    }
+    var cursor = 0, acc = 0;
+    win.forEach(function (d, ix) {
+      acc += Math.max(1, d.hours || 0);
+      var tgt = (ix === win.length - 1) ? pre[pre.length - 1] : acc / sumH * pre[pre.length - 1];
+      var dayT = Math.max(1, tgt - pre[cursor]);
+      var end = cursor, cw = 0, cn = 0;
+      while (end < toks.length) {
+        var w1 = pre[end + 1] - pre[end];
+        if (end > cursor && (cw + w1 > dayT || cn >= 32)) break;
+        cw += w1; cn++; end++;
+      }
+      if (end === cursor && end < toks.length) end = cursor + 1;
+      d.items = mk(toks.slice(cursor, end));
+      relabel(d);
+      cursor = end;
+    });
+    REFLOW_LOG.push("S5铺平:" + toks.length + "卡/" + win.length + "天");
+  })();
+
+  /* ---- 顺延别冲破考期：超出 2027-12-17 的日子并回考前最后几天，卡片一张不丢 ---- */
+  (function () {
+    var CAP = "2027-12-17";
+    if (!DAYS.length || DAYS[DAYS.length - 1].d <= CAP) return;
+    var si = -1, gmin = "";
+    try {
+      (state.gaps || []).forEach(function (g) {
+        var f = String((g && (g.f || g.d)) || "");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(f) && (!gmin || f < gmin)) gmin = f;
+      });
+    } catch (e) { }
+    var from = (gmin && gmin > "2026-12-20" && gmin < "2027-12-01") ? gmin : "2027-12-01";
+    for (var i = 0; i < DAYS.length; i++) { if (DAYS[i].d >= from) { si = i; break; } }
+    if (si < 0) si = Math.max(0, DAYS.length - 19);
+    (function () {
+      var spare = 0, j;
+      for (j = si; j < DAYS.length && DAYS[j].d <= CAP; j++) if (DAYS[j].t === "study") spare++;
+      while (spare < 45 && si > 0) {
+        var k = si - 7; if (k < 0) k = 0;
+        spare = 0;
+        for (j = k; j < DAYS.length && DAYS[j].d <= CAP; j++) if (DAYS[j].t === "study") spare++;
+        si = k;
+      }
+    })();
+    var keep = [], over = [];
+    for (var j = si; j < DAYS.length; j++) { (DAYS[j].d <= CAP ? keep : over).push(DAYS[j]); }
+    if (!keep.length || !over.length) return;
+    var slots = keep.filter(function (d) { return d.t === "study" && (d.hours || 0) > 0; });
+    if (!slots.length) return;
+    var CW = {};
+    CARDS.forEach(function (c) { CW[c.s + "|" + c.f + "|" + c.i] = Math.sqrt((String(c.t || "").length + String(c.h || "").length) || 1); });
+    function WT(x) { return CW[x.s + "|" + x.f + "|" + x.i] || 1; }
+    var toks = [];
+    keep.concat(over).forEach(function (d) {
+      (d.items || []).forEach(function (it) {
+        for (var q = it.a; q < it.b; q++) toks.push({ s: it.s, f: it.f, i: q });
+      });
+    });
+    if (!toks.length) { DAYS.splice(si + keep.length); TOTAL = DAYS.length; return; }
+    function mk(chunk) {
+      var out = [], cur = null;
+      chunk.forEach(function (x) {
+        if (cur && cur.s === x.s && cur.f === x.f && x.i === cur.b) { cur.b = x.i + 1; return; }
+        cur = { s: x.s, f: x.f, a: x.i, b: x.i + 1, t: (BYCHAP[x.s + "|" + x.f] || []).length, g: 0 };
+        out.push(cur);
+      });
+      return out;
+    }
+    var cursor = 0, acc = 0, sumH = 0, pre = [0];
+    toks.forEach(function (x) { pre.push(pre[pre.length - 1] + WT(x)); });
+    slots.forEach(function (d) { sumH += Math.max(1, d.hours || 0); });
+    keep.forEach(function (d) { if (slots.indexOf(d) < 0) { d.items = []; d.new = 0; } });
+    slots.forEach(function (d, ix) {
+      acc += Math.max(1, d.hours || 0);
+      var tgt = (ix === slots.length - 1) ? pre[pre.length - 1] : acc / sumH * pre[pre.length - 1];
+      var dayT = Math.max(1, tgt - pre[cursor]);
+      var end = cursor, cw = 0, cn = 0;
+      while (end < toks.length) {
+        var w1 = pre[end + 1] - pre[end];
+        if (end > cursor && (cw + w1 > dayT || cn >= 32)) break;
+        cw += w1; cn++; end++;
+      }
+      if (end === cursor && end < toks.length) end = cursor + 1;
+      d.items = mk(toks.slice(cursor, end));
+      cursor = end;
+      var subs = [], chs = [];
+      d.items.forEach(function (it) {
+        if (subs.indexOf(it.s) < 0) subs.push(it.s);
+        var cs = String(it.f || "").replace(/^[^-]+-/, "");
+        if (chs.indexOf(cs) < 0) chs.push(cs);
+      });
+      if (subs.length) { d.sub = subs.join("、"); d.chap = chs.join(" / "); }
+      d.new = d.items.reduce(function (a, it) { return a + (it.b - it.a); }, 0);
+    });
+    slots[slots.length - 1].note = (slots[slots.length - 1].note ? slots[slots.length - 1].note + " · " : "") + "顺延到考期外，已并进考前最后几天";
+    DAYS.splice(si + keep.length);
+    TOTAL = DAYS.length;
   })();
 
   /* ---- 每题固定章节归属 + 关键词指纹：离线逐题判定，运行时直接查表 ---- */
@@ -2239,6 +2407,42 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]){
   --shadow-sm:0 1px 2px rgba(44,122,87,.12);
 }
 
+html[data-fetheme="merlot"]:not([data-theme="dark"]){
+  --bg:#FBF6F7;--panel:#FFFFFF;--panel2:#F7EEF1;--text:#3A262B;--muted:#7C666C;
+  --line:#E9DBDF;--accent:#7C2434;--accent-ink:#51121A;--accent2:#4C6B85;
+  --soft:#F6E6EA;--soft2:#EDF1F7;--ok:#2E8C6A;--bad:#C0392B;--on-accent:#FFFFFF;
+  --candy:#D6E0EC;--candy-ink:#2E4A64;--candy-line:#C2D0E0;--candy-shade:#C8D6E6;
+  --heart:#8E2B3D;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27%23000%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M50%208l32%2042-32%2042-32-42zM50%2024L31%2050l19%2026%2019-26z%27%2F%3E%3C%2Fsvg%3E");
+  --ring:#D3B9C0;--ring2:#C6D3E2;--chip-bg:#EBD7DB;--chip-ink:#51121A;--glow-a:rgba(164,185,206,.46);--glow-b:rgba(81,18,26,.16);
+  --shadow:0 2px 4px rgba(81,18,26,.07),0 10px 26px rgba(81,18,26,.11);
+  --shadow-sm:0 1px 2px rgba(81,18,26,.10);
+}
+html[data-fetheme="merlot"]:not([data-theme="dark"]) body{background-image:radial-gradient(rgba(81,18,26,.05) 1px,transparent 1px)}
+
+html[data-fetheme="sorbet"]:not([data-theme="dark"]){
+  --bg:#FFF7FA;--panel:#FFFFFF;--panel2:#F1FBFB;--text:#3B2F36;--muted:#7A6B74;
+  --line:#E6F1F1;--accent:#1F8F89;--accent-ink:#15716C;--accent2:#C4587A;
+  --soft:#E4F8F6;--soft2:#FDE9F0;--ok:#2E8C6A;--bad:#C4553E;--on-accent:#FFFFFF;
+  --candy:#FED6E3;--candy-ink:#8A3050;--candy-line:#F4C2D2;--candy-shade:#F7C7D6;
+  --heart:#E0708F;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27%23000%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2726%27%20r%3D%2716%27%2F%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2744%27%20r%3D%2716%27%2F%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2772%27%20r%3D%2716%27%2F%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2772%27%20r%3D%2716%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2744%27%20r%3D%2716%27%2F%3E%3C%2Fsvg%3E");
+  --ring:#B9E9E5;--ring2:#F7CFDE;--chip-bg:#D9F4F2;--chip-ink:#14615E;--glow-a:rgba(168,237,234,.50);--glow-b:rgba(254,214,227,.52);
+  --shadow:0 2px 4px rgba(31,143,137,.06),0 10px 26px rgba(31,143,137,.10);
+  --shadow-sm:0 1px 2px rgba(31,143,137,.10);
+}
+html[data-fetheme="sorbet"]:not([data-theme="dark"]) body{background-image:radial-gradient(rgba(31,143,137,.05) 1px,transparent 1px)}
+
+html[data-fetheme="pistachio"]:not([data-theme="dark"]){
+  --bg:#F5F3E3;--panel:#FFFDF6;--panel2:#ECEDDA;--text:#444234;--muted:#7A7768;
+  --line:#DEDBC2;--accent:#677647;--accent-ink:#4E5B33;--accent2:#B06D66;
+  --soft:#EAEEDB;--soft2:#F7E9E3;--ok:#5C8A55;--bad:#C2694F;--on-accent:#FFFFFF;
+  --candy:#E7BEB2;--candy-ink:#6E3B34;--candy-line:#DCAA9D;--candy-shade:#DEB3A6;
+  --heart:#C7837D;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27%23000%27%3E%3Cpath%20d%3D%27M78%2012C50%2016%2024%2034%2022%2058c-1%2012%208%2022%2020%2022%2026%200%2038-30%2036-68z%27%2F%3E%3Cpath%20d%3D%27M18%2090c8-24%2022-40%2044-52%27%20stroke%3D%27%23000%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%2F%3E%3C%2Fsvg%3E");
+  --ring:#CBD4AC;--ring2:#E5C8BE;--chip-bg:#E6EACF;--chip-ink:#4F5A38;--glow-a:rgba(212,221,178,.52);--glow-b:rgba(231,190,178,.40);
+  --shadow:0 2px 4px rgba(111,127,76,.07),0 10px 26px rgba(111,127,76,.10);
+  --shadow-sm:0 1px 2px rgba(111,127,76,.10);
+}
+html[data-fetheme="pistachio"]:not([data-theme="dark"]) body{background-image:radial-gradient(rgba(111,127,76,.055) 1px,transparent 1px)}
+
 .fe-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fe-th{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);
   background:var(--panel2);cursor:pointer;font:inherit;font-size:12px;color:var(--text);text-align:left;
@@ -2253,6 +2457,9 @@ html[data-fetheme="mint"]{--display:"ZCOOL XiaoWei","Songti SC","PingFang SC",se
 html[data-fetheme="peach"]{--display:"Ma Shan Zheng","ZCOOL KuaiLe","PingFang SC",sans-serif;--r:26px;--rv:20px;--tape:rgba(251,224,176,.95)}
 html[data-fetheme="oat"]{--display:"Songti SC","SimSun","Noto Serif SC",serif;--r:18px;--rv:14px;--tape:rgba(243,223,176,.95)}
 html[data-fetheme="cyan"]{--display:"ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-serif;--r:14px;--rv:12px;--tape:rgba(107,66,38,.85)}
+html[data-fetheme="merlot"]{--display:"Songti SC","Noto Serif SC","PingFang SC",serif;--r:20px;--rv:16px;--tape:rgba(214,224,236,.92)}
+html[data-fetheme="sorbet"]{--display:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;--r:26px;--rv:20px;--tape:rgba(254,214,227,.90)}
+html[data-fetheme="pistachio"]{--display:"Songti SC","Noto Serif SC","PingFang SC",serif;--r:22px;--rv:18px;--tape:rgba(240,232,212,.95)}
 
 html[data-fetheme="mint"]:not([data-theme="dark"]) body{
   background-image:linear-gradient(rgba(46,138,102,.055) 1px,transparent 1px),
@@ -2269,6 +2476,21 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
   background-image:repeating-linear-gradient(135deg,rgba(44,122,87,.05) 0 8px,transparent 8px 16px),
     radial-gradient(circle at 92% 2%,rgba(107,66,38,.10),transparent 40%);
   background-size:auto,100% 100%}
+
+html[data-fetheme="merlot"]:not([data-theme="dark"]) body{
+  background-image:repeating-linear-gradient(90deg,rgba(81,18,26,.035) 0 1px,transparent 1px,transparent 22px),
+    radial-gradient(circle at 4% 0%,rgba(164,185,206,.42),transparent 46%);
+  background-size:auto,100% 100%}
+html[data-fetheme="sorbet"]:not([data-theme="dark"]) body{
+  background-image:radial-gradient(circle at 2% 0%,rgba(168,237,234,.55),transparent 46%),
+    radial-gradient(circle at 98% 4%,rgba(254,214,227,.62),transparent 44%),
+    radial-gradient(rgba(31,143,137,.05) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,22px 22px}
+html[data-fetheme="pistachio"]:not([data-theme="dark"]) body{
+  background-image:repeating-linear-gradient(0deg,rgba(111,127,76,.055) 0 1px,transparent 1px,transparent 26px),
+    radial-gradient(circle at 92% 2%,rgba(231,190,178,.34),transparent 42%);
+  background-size:auto,100% 100%}
+
 
 .fe-th:last-child:nth-child(odd){grid-column:1/-1}
 
@@ -2301,12 +2523,38 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     { id: "mint", n: "薄荷奶绿", bg: "#F4FBF7", ac: "#2E8A66", cd: "#FBE6A2" },
     { id: "peach", n: "蜜桃乌龙", bg: "#FFF9F5", ac: "#C06A3F", cd: "#FBE0B0" },
     { id: "oat", n: "燕麦拿铁", bg: "#FAF8F2", ac: "#8A6A45", cd: "#F3DFB0" },
-    { id: "cyan", n: "薄荷巧克力", bg: "#F3FBF6", ac: "#2C7A57", cd: "#6B4226" }
+    { id: "cyan", n: "薄荷巧克力", bg: "#F3FBF6", ac: "#2C7A57", cd: "#6B4226" },
+    { id: "merlot", n: "梅洛酒红", bg: "#FBF6F7", ac: "#51121A", cd: "#A4B9CE" },
+    { id: "sorbet", n: "蜜桃薄荷", bg: "#FFF7FA", ac: "#1F8F89", cd: "#FED6E3" },
+    { id: "pistachio", n: "开心果奶霜", bg: "#F5F3E3", ac: "#6F7F4C", cd: "#C7837D" }
   ];
+  function themeOf(id) {
+    for (var i = 0; i < THEMES.length; i++) { if (THEMES[i].id === id) return THEMES[i]; }
+    return THEMES[0];
+  }
+  function paintIcon(id) {
+    var lk = document.getElementById("ficon");
+    if (!lk) return;
+    var th = themeOf(id || "sea");
+    var rs = null, bg = "", ac = "";
+    try { rs = window.getComputedStyle(document.documentElement); } catch (e) {}
+    if (rs) {
+      bg = (rs.getPropertyValue("--bg") || "").trim();
+      ac = (rs.getPropertyValue("--accent") || "").trim();
+    }
+    if (!bg) bg = th.bg;
+    if (!ac) ac = th.ac;
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
+      "<rect width='32' height='32' rx='9' fill='" + bg + "'/>" +
+      "<path d='M16 25.4C8.4 20 6 15.9 6 12.9 6 9.6 8.6 7.2 11.7 7.2c2.2 0 3.6 1 4.3 2.2.7-1.2 2.1-2.2 4.3-2.2C23.4 7.2 26 9.6 26 12.9c0 3-2.4 7.1-10 12.5z' fill='" + ac + "'/>" +
+      "</svg>";
+    lk.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
+  }
   function applyTheme(id) {
     var h = document.documentElement;
     if (!id || id === "sea") h.removeAttribute("data-fetheme");
     else h.setAttribute("data-fetheme", id);
+    paintIcon(id || "sea");
     try { window.localStorage.setItem("fe_theme", id || "sea"); } catch (e) {}
   }
   applyTheme(C.theme);
@@ -2351,10 +2599,10 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     return n;
   }
   function streakDays() {
-    if (!S.rev) return 0;
+    function act(x) { return !!((S.rev && S.rev[x]) || (S.daily && S.daily[x])); }
     var n = 0, d = todayStr();
-    if (!S.rev[d]) d = addDays(d, -1);
-    while (S.rev[d]) { n++; d = addDays(d, -1); }
+    if (!act(d)) d = addDays(d, -1);
+    while (act(d)) { n++; d = addDays(d, -1); }
     return n;
   }
   function dueCount() {
@@ -2464,7 +2712,10 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     mint: '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 6C65 24 74 44 74 60c0 16-11 26-24 26S26 76 26 60C26 44 35 24 50 6z"/><path d="M50 84v11" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/></svg>',
     peach: '<svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="60" r="33"/><path d="M50 31c3-12 14-18 25-16-2 12-12 19-25 16z"/></svg>',
     oat: '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M16 34h44v28a18 18 0 0 1-18 18H34a18 18 0 0 1-18-18z"/><path d="M62 42h7a11 11 0 0 1 0 22h-7v-8h7a3 3 0 0 0 0-6h-7z"/><rect x="24" y="10" width="6" height="14" rx="3"/><rect x="37" y="4" width="6" height="20" rx="3"/><rect x="50" y="10" width="6" height="14" rx="3"/></svg>',
-    cyan: '<svg viewBox="0 0 100 100" fill="currentColor"><rect x="14" y="26" width="21" height="20" rx="4"/><rect x="40" y="26" width="21" height="20" rx="4"/><rect x="66" y="26" width="21" height="20" rx="4"/><rect x="14" y="51" width="21" height="20" rx="4"/><rect x="40" y="51" width="21" height="20" rx="4"/><rect x="66" y="51" width="21" height="20" rx="4"/></svg>'
+    cyan: '<svg viewBox="0 0 100 100" fill="currentColor"><rect x="14" y="26" width="21" height="20" rx="4"/><rect x="40" y="26" width="21" height="20" rx="4"/><rect x="66" y="26" width="21" height="20" rx="4"/><rect x="14" y="51" width="21" height="20" rx="4"/><rect x="40" y="51" width="21" height="20" rx="4"/><rect x="66" y="51" width="21" height="20" rx="4"/></svg>',
+    merlot: '<svg viewBox="0 0 100 100" fill="currentColor"><path fill-rule="evenodd" d="M50 8l32 42-32 42-32-42zM50 24L31 50l19 26 19-26z"/></svg>',
+    sorbet: '<svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="26" r="16"/><circle cx="74" cy="44" r="16"/><circle cx="64" cy="72" r="16"/><circle cx="36" cy="72" r="16"/><circle cx="26" cy="44" r="16"/></svg>',
+    pistachio: '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M78 12C50 16 24 34 22 58c-1 12 8 22 20 22 26 0 38-30 36-68z"/><path d="M18 90c8-24 22-40 44-52" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/></svg>'
   };
   function ICO() {
     var th = document.documentElement.getAttribute("data-fetheme") || "sea";
@@ -2479,10 +2730,10 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     { id: "first", g: "起步 · 第 1 阶段", n: "第一张", d: "背下第 1 张卡。所有长路都从这里开始。", ic: I_HEART },
     { id: "s0all", g: "起步 · 第 1 阶段", n: "S0 全清", d: "S0 习惯期安排的 42 张卡全部背过 —— 系统装好了。", ic: I_STAR },
 
-    { id: "sk3", g: "习惯 · 贯穿全程", n: "连 3 天", d: "连续 3 天有背诵打分记录。", ic: I_CAL },
-    { id: "sk7", g: "习惯 · 贯穿全程", n: "连 7 天", d: "连续 7 天没断，一周的节奏立住了。", ic: I_CAL },
-    { id: "sk30", g: "习惯 · 贯穿全程", n: "连 30 天", d: "连续 30 天有背诵打分记录，习惯已经长在身上。", ic: I_CAL },
-    { id: "sk100", g: "习惯 · 贯穿全程", n: "连 100 天", d: "连续 100 天有背诵打分记录。这一年最硬的一块底子。", ic: I_CAL },
+    { id: "sk3", g: "习惯 · 贯穿全程", n: "连 3 天", d: "连续 3 天有背诵或打卡记录。", ic: I_CAL },
+    { id: "sk7", g: "习惯 · 贯穿全程", n: "连 7 天", d: "连续 7 天没断（打分或打卡都算），节奏立住了。", ic: I_CAL },
+    { id: "sk30", g: "习惯 · 贯穿全程", n: "连 30 天", d: "连续 30 天有记录，习惯已经长在身上。", ic: I_CAL },
+    { id: "sk100", g: "习惯 · 贯穿全程", n: "连 100 天", d: "连续 100 天有记录。这一年最硬的一块底子。", ic: I_CAL },
     { id: "dayclear", g: "习惯 · 贯穿全程", n: "今日全清", d: "当天安排的卡（≥5 张）全部打勾，一张不剩。", ic: I_TRO },
     { id: "day20", g: "习惯 · 贯穿全程", n: "单日 20 张", d: "一天之内背完 20 张 —— 强化期起的日量。", ic: I_TRO },
 
@@ -2534,8 +2785,10 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
       if (tot >= 8 && sc === tot) perf = true;
       if (tot >= 10 && sc / tot >= 0.9) q90 = true;
       if ((x.essayTotal || 0) >= 20 && x.essayScore === x.essayTotal) efull = true;
-      eS += (x.essayScore || 0);
-      eT += (x.essayTotal || 0);
+      if (hist.indexOf(x) >= hist.length - 50) {
+        eS += (x.essayScore || 0);
+        eT += (x.essayTotal || 0);
+      }
     });
     var wn = 0, kk;
     for (kk in (S.wrong || {})) wn++;
@@ -2718,6 +2971,15 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     if (popOn || popQ.length) { if (toastQ.length < 3) toastQ.push(msg); syncBusy(); return; }
     if (toastEl && toastEl.classList.contains("on")) { if (toastQ.length < 3) toastQ.push(msg); syncBusy(); return; }
     toastNow(msg);
+  }
+  function themeToast(msg) {
+    try {
+      if (toastEl && toastEl.classList.contains("on") && (toastEl.textContent || "").indexOf("已换成") === 0) {
+        toastEl.textContent = msg;
+        return;
+      }
+    } catch (e) {}
+    toast(msg);
   }
 
   /* 调试入口（不影响界面），便于自测贴纸/提示是否还会堆叠 */
@@ -2958,6 +3220,7 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
         C.theme = b.getAttribute("data-th");
         applyTheme(C.theme);
         save();
+        themeToast("已换成「" + themeOf(C.theme).n + "」");
         renderPanel();
       });
     });
@@ -3116,6 +3379,29 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
   function save(){ try{ FS.save(); }catch(e){} }
   function rerender(){ location.reload(); }
 
+  function projEnd() {
+    var N = 363, t0 = "2026-12-20";
+    try { N = window.__PLAN_N0 || (window.PLAN && window.PLAN.days && window.PLAN.days.length) || 363; } catch (e) {}
+    var g = gaps();
+    var d = new Date(t0 + "T00:00:00"), n = 0, guard = 0;
+    while (guard++ < 3000) {
+      var ds = iso(d), inG = false;
+      for (var i = 0; i < g.length; i++) { if (ds >= g[i].f && ds <= g[i].t) { inG = true; break; } }
+      if (!inG) { n++; if (n >= N) break; }
+      d.setDate(d.getDate() + 1);
+    }
+    return iso(d);
+  }
+  function projText() {
+    var e = "", cap = "2027-12-17";
+    try { e = projEnd(); } catch (err) { return ""; }
+    if (!e || e === "NaN-NaN-NaN") return "";
+    if (e <= cap) return "按现在设置的休息日：计划结束日 " + e + "（在考期以内，没问题）";
+    var d1 = new Date(e + "T00:00:00"), d2 = new Date(cap + "T00:00:00");
+    var over = Math.max(1, Math.round((d1 - d2) / 86400000));
+    return "按现在设置的休息日：结束日会到 " + e + "，比考期晚 " + over + " 天 → 最后 " + over + " 天会并进考前那几天，卡片一张不丢，那几天会稍微厚一点";
+  }
+
   function build() {
     var box = document.createElement("div");
     box.id = "fsGapBox";
@@ -3130,7 +3416,8 @@ html[data-fetheme="cyan"]:not([data-theme="dark"]) body{
     if (!g.length) rows = '<div style="font-size:12px;color:var(--muted);margin-top:6px">还没有设置休息日</div>';
     box.innerHTML =
       '<div style="font-size:13.5px;font-weight:700;color:var(--accent-ink);margin-bottom:4px">休息日 · 计划顺延</div>'
-      + '<div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:9px">旅行、生病、有事的那几天设成休息，这几天的任务会自动往后推，节奏不乱。</div>'
+      + '<div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:6px">旅行、生病、有事的那几天设成休息，这几天的任务会自动往后推，节奏不乱。</div>'
+      + '<div id="fsGapProj" style="font-size:11.5px;color:#8a6d3b;line-height:1.6;margin-bottom:9px">' + projText() + '</div>'
       + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
       + '<input type="date" id="fsGapF" style="height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 8px;font-size:12.5px;color:var(--text)">'
       + '<span style="color:var(--muted);font-size:12px">到</span>'
